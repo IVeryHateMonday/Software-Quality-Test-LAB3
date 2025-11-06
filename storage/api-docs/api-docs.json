@@ -1,0 +1,592 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Lab4 API",
+        "description": "Документація API для лабораторної роботи №4",
+        "contact": {
+            "email": "your-email@example.com"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/book/addBook": {
+            "post": {
+                "tags": [
+                    "Books"
+                ],
+                "summary": "Додати нову книгу",
+                "operationId": "e6434e8dfc39026ba39f3b8a58d9ef86",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "title",
+                                    "price",
+                                    "quantity"
+                                ],
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "example": "Мистецтво програмування"
+                                    },
+                                    "price": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 299.99
+                                    },
+                                    "quantity": {
+                                        "type": "integer",
+                                        "example": 10
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Класична книга Дональда Кнута про алгоритми."
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Книгу успішно додано",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Книгу успішно додано!"
+                                        },
+                                        "book": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string",
+                                                    "example": "65f3c1a2b9e3e"
+                                                },
+                                                "title": {
+                                                    "type": "string",
+                                                    "example": "Мистецтво програмування"
+                                                },
+                                                "price": {
+                                                    "type": "number",
+                                                    "example": 299.99
+                                                },
+                                                "quantity": {
+                                                    "type": "integer",
+                                                    "example": 10
+                                                },
+                                                "description": {
+                                                    "type": "string",
+                                                    "example": "Класична книга Дональда Кнута про алгоритми."
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Помилка валідації"
+                    }
+                }
+            }
+        },
+        "/api/book/ShowInventor": {
+            "get": {
+                "tags": [
+                    "Books"
+                ],
+                "summary": "Отримати список усіх книг",
+                "operationId": "e69e9ec9ddf0f2556bdaeb66abe26fed",
+                "responses": {
+                    "200": {
+                        "description": "Список усіх книг",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "string",
+                                                "example": "65f3c1a2b9e3e"
+                                            },
+                                            "title": {
+                                                "type": "string",
+                                                "example": "Мистецтво програмування"
+                                            },
+                                            "price": {
+                                                "type": "number",
+                                                "example": 299.99
+                                            },
+                                            "quantity": {
+                                                "type": "integer",
+                                                "example": 10
+                                            },
+                                            "description": {
+                                                "type": "string",
+                                                "example": "Класична книга Дональда Кнута про алгоритми."
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/book/update/{id}": {
+            "put": {
+                "tags": [
+                    "Books"
+                ],
+                "summary": "Оновити інформацію про книгу",
+                "operationId": "93ea2281067063e52d0088eafcfb73cf",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID книги",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "65f3c1a2b9e3e"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "title": {
+                                        "type": "string",
+                                        "example": "Оновлена назва книги"
+                                    },
+                                    "price": {
+                                        "type": "number",
+                                        "example": 259.99
+                                    },
+                                    "quantity": {
+                                        "type": "integer",
+                                        "example": 7
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Оновлений опис книги."
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Інформацію про книгу оновлено",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Інформацію про книгу оновлено!"
+                                        },
+                                        "book": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string",
+                                                    "example": "65f3c1a2b9e3e"
+                                                },
+                                                "title": {
+                                                    "type": "string",
+                                                    "example": "Оновлена назва книги"
+                                                },
+                                                "price": {
+                                                    "type": "number",
+                                                    "example": 259.99
+                                                },
+                                                "quantity": {
+                                                    "type": "integer",
+                                                    "example": 7
+                                                },
+                                                "description": {
+                                                    "type": "string",
+                                                    "example": "Оновлений опис книги."
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Книгу не знайдено"
+                    }
+                }
+            }
+        },
+        "/api/book/{id}": {
+            "delete": {
+                "tags": [
+                    "Books"
+                ],
+                "summary": "Видалити книгу",
+                "operationId": "daf9f0259ea5a0ba6ef4ff5826b5f6fd",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID книги, яку потрібно видалити",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "65f3c1a2b9e3e"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Книгу успішно видалено",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Книгу успішно видалено!"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Книгу не знайдено"
+                    }
+                }
+            }
+        },
+        "/api/order/add": {
+            "post": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Додати нове замовлення",
+                "description": "Створює нове замовлення на покупку книги",
+                "operationId": "3ea9686f3dabe0fcfe6b064f74d1a59f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "customer_id",
+                                    "customer_name",
+                                    "book_id",
+                                    "quantity"
+                                ],
+                                "properties": {
+                                    "customer_id": {
+                                        "type": "string",
+                                        "example": "cust_001"
+                                    },
+                                    "customer_name": {
+                                        "type": "string",
+                                        "example": "Іван Іванов"
+                                    },
+                                    "book_id": {
+                                        "type": "string",
+                                        "example": "book_123"
+                                    },
+                                    "quantity": {
+                                        "type": "integer",
+                                        "example": 3
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Замовлення успішно створено",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Замовлення успішно створено!"
+                                        },
+                                        "order": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string",
+                                                    "example": "order_654af3a8b5e1"
+                                                },
+                                                "customer_id": {
+                                                    "type": "string",
+                                                    "example": "cust_001"
+                                                },
+                                                "customer_name": {
+                                                    "type": "string",
+                                                    "example": "Іван Іванов"
+                                                },
+                                                "book_id": {
+                                                    "type": "string",
+                                                    "example": "book_123"
+                                                },
+                                                "quantity": {
+                                                    "type": "integer",
+                                                    "example": 3
+                                                },
+                                                "status": {
+                                                    "type": "string",
+                                                    "example": "нове"
+                                                },
+                                                "created_at": {
+                                                    "type": "string",
+                                                    "example": "2025-11-06 21:00:00"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Помилка валідації"
+                    }
+                }
+            }
+        },
+        "/api/order/updateStatus/{id}": {
+            "put": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Оновити статус замовлення",
+                "description": "Оновлює статус існуючого замовлення (нове, на обробці, відправлено, виконано)",
+                "operationId": "b8b997bb0b45d8e55ca1a61f877a3281",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Ідентифікатор замовлення",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "order_654af3a8b5e1"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "status"
+                                ],
+                                "properties": {
+                                    "status": {
+                                        "type": "string",
+                                        "example": "відправлено"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Статус замовлення оновлено",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Статус замовлення оновлено!"
+                                        },
+                                        "order": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string",
+                                                    "example": "order_654af3a8b5e1"
+                                                },
+                                                "status": {
+                                                    "type": "string",
+                                                    "example": "відправлено"
+                                                },
+                                                "updated_at": {
+                                                    "type": "string",
+                                                    "example": "2025-11-06 21:05:00"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Неприпустимий статус"
+                    },
+                    "404": {
+                        "description": "Замовлення не знайдено"
+                    }
+                }
+            }
+        },
+        "/api/order/{id}": {
+            "get": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Отримати замовлення за ID",
+                "description": "Повертає повну інформацію про конкретне замовлення",
+                "operationId": "0cb8982e3f3031811dbc232123e9eb94",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID замовлення",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "order_654af3a8b5e1"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Інформація про замовлення",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "example": "order_654af3a8b5e1"
+                                        },
+                                        "customer_name": {
+                                            "type": "string",
+                                            "example": "Іван Іванов"
+                                        },
+                                        "book_id": {
+                                            "type": "string",
+                                            "example": "book_123"
+                                        },
+                                        "quantity": {
+                                            "type": "integer",
+                                            "example": 3
+                                        },
+                                        "status": {
+                                            "type": "string",
+                                            "example": "нове"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Замовлення не знайдено"
+                    }
+                }
+            }
+        },
+        "/api/order/customer/{customerId}": {
+            "get": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Отримати всі замовлення клієнта за його ID",
+                "description": "Повертає список усіх замовлень, створених певним клієнтом",
+                "operationId": "da3baa33416fdcaf39755db4c354365d",
+                "parameters": [
+                    {
+                        "name": "customerId",
+                        "in": "path",
+                        "description": "ID клієнта",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "cust_001"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список замовлень клієнта",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "string",
+                                                "example": "order_654af3a8b5e1"
+                                            },
+                                            "book_id": {
+                                                "type": "string",
+                                                "example": "book_123"
+                                            },
+                                            "status": {
+                                                "type": "string",
+                                                "example": "виконано"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Замовлення не знайдено"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Orders",
+            "description": "API для керування замовленнями: створення, оновлення статусів, перегляд"
+        },
+        {
+            "name": "Books",
+            "description": "Books"
+        }
+    ]
+}

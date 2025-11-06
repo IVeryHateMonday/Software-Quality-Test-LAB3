@@ -1,0 +1,28 @@
+{
+    "order_690d051e2678a": {
+        "id": "order_690d051e2678a",
+        "book_id": "690cfb347bee8",
+        "customer_name": "Олександр Ковалінський",
+        "quantity": 2,
+        "status": "нове",
+        "created_at": "2025-11-06 20:29:18"
+    },
+    "order_690d0a9ba91cf": {
+        "id": "order_690d0a9ba91cf",
+        "customer_id": "cust_001",
+        "book_id": "book_123",
+        "customer_name": "Іван Іванов",
+        "quantity": 3,
+        "status": "нове",
+        "created_at": "2025-11-06 20:52:43"
+    },
+    "order_690d0b165da48": {
+        "id": "order_690d0b165da48",
+        "customer_id": "123213",
+        "book_id": "book_123",
+        "customer_name": "Олександр Ковалінський",
+        "quantity": 2,
+        "status": "нове",
+        "created_at": "2025-11-06 20:54:46"
+    }
+}
